@@ -182,6 +182,7 @@ func TestBountyPoolLifecycleQuorumSlashingAndReclaim(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(hunter2Addr))
 	fundSend(hunter2Addr, 50001)
 	ClaimBounty(cross(cur), bountyID, 2)
+	fundSend(hunter2Addr, 0)
 	h2 := ComputeWorkDigest(hunter2Addr.String(), bountyID, 2, "https://github.com/cocvn157/bounty-pool/pull/11", "Incomplete PR")
 	SubmitWork(cross(cur), bountyID, 2, h2, "https://github.com/cocvn157/bounty-pool/pull/11")
 
@@ -332,6 +333,7 @@ func TestPostBountyValidationAndActiveClaimProtectedOnReclaim(cur realm, t *test
 	testing.SetRealm(testing.NewUserRealm(hunter1Addr))
 	fundSend(hunter1Addr, 30000)
 	ClaimBounty(cross(cur), bid, 1)
+	fundSend(hunter1Addr, 0)
 	testing.SkipHeights(5)
 	h := ComputeWorkDigest(hunter1Addr.String(), bid, 1, "https://github.com/cocvn157/bounty-pool/pull/1", "Audit report")
 	SubmitWork(cross(cur), bid, 1, h, "https://github.com/cocvn157/bounty-pool/pull/1")
